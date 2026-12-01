@@ -23,7 +23,7 @@ s_car.vehicle_info()  # Inherited from vehicle class
 s_car.car_info()      # Inherited from car class
 s_car.sports_car_info() # Inherited from sports car class
 '''
-#hybrid inheritance
+#hirerchical inheritance
 class Vehicle:
     def vehicle_info(self):
         print("This is a vehicle.")
