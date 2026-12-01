@@ -1,12 +1,12 @@
-class vehicle:
+class vehicle:  #parent class
     def vehicle_info(self):
         print("This is a vehicle.")
 
-class car(vehicle):
+class car(vehicle): #child class
     def car_info(self):
         print("This is a car.")
 
-class Trunck(vehicle):
+class Trunck(vehicle): #child class
     def truck_info(self):
         print("This is a truck.")
 
