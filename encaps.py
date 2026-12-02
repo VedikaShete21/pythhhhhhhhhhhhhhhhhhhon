@@ -1,3 +1,5 @@
+
+'''
 class Student:
     def __init__(self, roll_no, name, marks):
         self.roll_no = roll_no
@@ -92,4 +94,106 @@ def main():
 
 
 if __name__ == "__main__":
+    main()
+    '''
+
+# Employee Management System
+class Employee:
+    def __init__(self, emp_id, name, salary, dept):
+        self.id = emp_id
+        self.name = name
+        self.salary = salary
+        self.dept = dept
+
+    def display(self):
+        print("ID:", self.id)
+        print("Name:", self.name)
+        print("Salary:", self.salary)
+        print("Department:", self.dept)
+        print()
+
+#Management functions
+class EmployeeManagementSystem:
+    def __init__(self):
+        self.employeelist = []
+
+    def add_employee(self, emp_id, name, salary, dept):
+        employee = Employee(emp_id, name, salary, dept)
+        self.employeelist.append(employee)
+        print("Employee added successfully")
+
+    def display_employees(self):
+        if not self.employeelist:
+            print("No employee record found")
+            return
+        for employee in self.employeelist:
+            employee.display()
+
+    def find_employee(self, emp_id):
+        for employee in self.employeelist:
+            if employee.id == emp_id:
+                return employee
+        return None
+
+    def delete_employee(self, emp_id):
+        employee = self.find_employee(emp_id)
+        if employee:
+            self.employeelist.remove(employee)
+            print("Employee deleted successfully ")
+        else:
+            print("Employee not found ")
+
+# Main function to run the Employee Management System
+
+def main():
+    system = EmployeeManagementSystem()
+    while True:
+        print("\n--Employee Management System--")
+        print("1. Add Employee")
+        print("2. Find Employee")
+        print("3. Delete Employee")
+        print("4. Display All Employees")
+        print("5. Exit")
+#adding choice input validation to avoid ValueError when user enters non-integer input
+        try:
+            choice = int(input("Enter your choice: "))
+        except ValueError:
+            print("Please enter a valid number!")
+            continue
+#append
+        if choice == 1:
+            emp_id = input("Enter employee ID: ")
+            name = input("Enter employee name: ")
+            try:
+                salary = int(input("Enter salary: "))
+            except ValueError:
+                print("Invalid salary! Please enter a numeric value.")
+               
+            dept = input("Enter department: ")
+            system.add_employee(emp_id, name, salary, dept)
+#find
+        elif choice == 2:
+            emp_id = input("Enter employee ID to find: ")
+            employee = system.find_employee(emp_id)
+            if employee:
+                employee.display()
+            else:
+                print("Employee not found ")
+#delete
+        elif choice == 3:
+            emp_id = input("Enter employee ID to delete: ")
+            system.delete_employee(emp_id)
+#display
+        elif choice == 4:
+            system.display_employees()
+#exit
+        elif choice == 5:
+            print("Exited the program")
+            break
+#validation for invalid choice
+        else:
+            print("Invalid choice!")
+
+#call main function
+if __name__=="__main__":
     main()
